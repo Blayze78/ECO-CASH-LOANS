@@ -11,6 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "express": "^5.3.0",
     "scr": "^1.0.0"
   }
 }

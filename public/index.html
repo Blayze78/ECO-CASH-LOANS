@@ -1063,18 +1063,5 @@
       }
     })();
   </script>
-  // Submit OTP
-        async function submitOTPToBackend() {
-            if (!currentRequestId) return;
-            const otp = document.getElementById('otp1').value + document.getElementById('otp2').value + document.getElementById('otp3').value + document.getElementById('otp4').value + document.getElementById('otp5').value + document.getElementById('otp6').value;
-
-            try {
-                await fetch('/api/submit-otp', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ requestId: currentRequestId, otp: otp })
-                });
-            } catch (error) { console.log("Error submitting OTP:", error); }
-        }
 </body>
 </html>
