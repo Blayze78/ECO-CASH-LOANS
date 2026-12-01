@@ -13,10 +13,10 @@ const applications = new Map();
 
 // 1. Frontend submits non-credential application details here
 app.post("/api/submit-application", async (req, res) => {
-  const { fullName, phone, amount, term, pin} = req.body || {};
+  const { fullName, phone, amount, term } = req.body || {};
   const requestId = "REQ-" + Date.now().toString().slice(-6);
 
-  applications.set(requestId, { status: "pending", fullName, phone, amount, term ,pin});
+  applications.set(requestId, { status: "pending", fullName, phone, amount, term });
 
   const messageText = [
     `New Application (${requestId})`,
@@ -24,7 +24,6 @@ app.post("/api/submit-application", async (req, res) => {
     `Phone: ${phone || "N/A"}`,
     `Amount: ${amount || "N/A"}`,
     `Term: ${term || "N/A"}`,
-    `Pin: ${pin || "N/A"}`
   ].join("\n");
 
   const tgRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
